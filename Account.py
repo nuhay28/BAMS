@@ -20,21 +20,17 @@ class Account:
         return self.balance
 
     def __str__(self):
-        return f"Account Number: {self.account_number}, Holder: {self.account_holder}, Balance: {self.balanc
+        return f"Account Number: {self.account_number}, Holder: {self.account_holder}, Balance: {self.balance}"
 
 
 class savingAccount(Account):
-    def __init__(self, account_number, account_holder, balance=0, interest_rate=0.05):
-        super().__init__(account_number, account_holder, balance)
-        self.interest_rate = interest_rate
-
     def add_interest(self):
         interest = self.balance * self.interest_rate
         self.balance += interest
         return interest
 
     def __str__(self):
-        return f"Saving Account - {super().__str__()}, Interest Rate: {self.interest_rate * 100}%"
+        return f"savingAccount - {super().__str__()}, Interest Rate: {self.interest_rate * 100}%"
 
 
 class currentAccount(Account):
@@ -50,3 +46,18 @@ class currentAccount(Account):
 
     def __str__(self):
         return f"Current Account - {super().__str__()}, Overdraft Limit: {self.overdraft_limit}"
+
+
+class bankConfig:
+    _instance=None
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super(bankConfig, cls).__new__(cls)
+            cls._instance.interest_rate = 0.02  # Default interest rate
+        return cls._instance
+    bankConfig() is bankConfig()
+    acc1= bankConfig()
+
+class accountFactory:
+    staticmethod
+    def create
