@@ -16,3 +16,10 @@ class accountRegistry:
     # Return all accounts
     def list_all(self):
         return list(self.accounts.values())      
+    
+
+
+
+
+
+        
