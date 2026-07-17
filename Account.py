@@ -3,16 +3,19 @@ class Account:
         self.account_number = account_number
         self.account_holder = account_holder
         self.balance = balance
+        self.history = []
 
     def deposit(self, amount):
         if amount > 0:
             self.balance += amount
+            self.history.append(f"Deposited: {amount}")
             return True
         return False
 
     def withdraw(self, amount):
         if 0 < amount <= self.balance:
             self.balance -= amount
+            self.history.append(f"Withdrew: {amount}")
             return True
         return False
 
@@ -21,6 +24,20 @@ class Account:
 
     def __str__(self):
         return f"Account Number: {self.account_number}, Holder: {self.account_holder}, Balance: {self.balance}"
+
+    def undo_last(self):
+          if not self.history:
+            print("No transaction to undo.")
+            return
+
+    transaction, amount = self.history.pop()
+
+    if transaction == "deposit":
+        self.balance -= amount
+    elif transaction == "withdraw":
+        self.balance += amount
+
+    print(f"Undid {transaction} of {amount}")
 
 
 class savingAccount(Account):
@@ -41,6 +58,7 @@ class currentAccount(Account):
     def withdraw(self, amount):
         if 0 < amount <= (self.balance + self.overdraft_limit):
             self.balance -= amount
+            self.history.append(f"Withdraw: {amount}")
             return True
         return False
 
@@ -50,14 +68,39 @@ class currentAccount(Account):
 
 class bankConfig:
     _instance=None
+
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super(bankConfig, cls).__new__(cls)
             cls._instance.interest_rate = 0.02  # Default interest rate
         return cls._instance
-    bankConfig() is bankConfig()
-    acc1= bankConfig()
+    
 
 class accountFactory:
-    staticmethod
-    def create
+    @staticmethod
+    def create_account(account_type, account_number, account_holder, balance=0, overdraft_limit=0):
+        if account_type == "saving":
+            account = savingAccount(account_number, account_holder, balance)
+            account.interest_rate = bankConfig().interest_rate
+            return account
+        elif account_type == "current":
+            return currentAccount(account_number, account_holder, balance, overdraft_limit)
+        else:
+            raise ValueError("Invalid account type. Choose 'saving' or 'current'.")
+
+
+from Registry import accountRegistry
+
+registry = accountRegistry()
+
+acc1 = accountFactory.create_account("saving", "1001", "Abebe", 1500)
+acc2 = accountFactory.create_account("current", "1002"," Bekele", 2000, 500)
+
+registry.add(acc1)
+registry.add(acc2)
+
+print(registry.find("1001"))
+print()
+
+for account in registry.list_all():
+    print(account)  
