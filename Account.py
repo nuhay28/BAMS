@@ -112,9 +112,9 @@ class SMSAlert:
         print("SMS:", message)
 
 
-from Registry import accountRegistry
+from Registry import AccountRegistry
 
-registry = accountRegistry()
+registry = AccountRegistry()
 
 acc1 = accountFactory.create_account("saving", "1001", "Abebe", 1500)
 acc2 = accountFactory.create_account("current", "1002", "Bekele", 2000, 500)
